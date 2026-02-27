@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portada – Conversor Numérico</title>
+<link rel="stylesheet" href="style/styleIndex.css">
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="card" id="portada">
+    <h1>🚀 Exámen Práctico</h1>
+    <h3>Proyecto Final</h3>
+    <p>Conversión entre Binario, Octal, Decimal y Hexadecimal</p>
+    <button id="btnIngresar" class="boton">INGRESAR</button>
+    <div class="opciones oculto" id="opciones">
+        <button onclick="irAlConversor()" class="boton">Ir al Conversor Numérico</button>
+        <button onclick="verDocumentacion()" class="boton">Ver Documentación</button>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const letters = "01";
+const fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = Array.from({length:columns}, ()=>1);
+function drawMatrix(){
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#D19FFF";
+    ctx.font = fontSize+"px monospace";
+    drops.forEach((y,i)=>{
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,y*fontSize);
+        drops[i] = (y*fontSize>canvas.height && Math.random()>0.975)?0:y+1;
+    });
+}
+setInterval(drawMatrix,33);
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    columns = canvas.width/fontSize;
+    drops = Array.from({length:columns}, ()=>1);
+});
+
+// BOTONES
+const btnIngresar = document.getElementById('btnIngresar');
+const opciones = document.getElementById('opciones');
+const docFull = document.getElementById('documentoFull');
+const btnDoc = document.getElementById('btnDocumentacion');
+const btnSalirDoc = document.getElementById('btnSalirDoc');
+
+btnIngresar.addEventListener('click', ()=>{
+    btnIngresar.style.display='none';
+    opciones.classList.remove('oculto');
+});
+
+function irAlConversor(){ window.open('ACTIVIDAD1.html','_blank'); }
+function verDocumentacion(){ window.location.href='examen.html'; } // <-- Redirige
+
+
+// MOSTRAR DOCUMENTACIÓN
+btnDoc.addEventListener('click', ()=>{
+    docFull.classList.remove('oculto');
+    document.getElementById('portada').style.display = 'none';
+});
+
+// SALIR DOCUMENTO Y VOLVER A PORTADA
+btnSalirDoc.addEventListener('click', ()=>{
+    docFull.classList.add('oculto');
+    document.getElementById('portada').style.display = 'flex';
+});
+</script>
+
+</body>
+</html>
