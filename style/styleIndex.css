@@ -1,0 +1,374 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* ============================= */
+/* 🌌 FONDO ANIMADO ELEGANTE */
+/* ============================= */
+body {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ================== PARTICULAS ================== */
+.particles span {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-1000px); }
+}
+
+/* ================== TARJETA CENTRAL ================== */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 450px;
+    width: 90%;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+.card h1 { color: #9d4edd; margin-bottom: 10px; font-size: 32px; }
+.card h3 { color: #333; margin-bottom: 15px; font-size: 20px; }
+.card p  { color: #555; margin-bottom: 20px; font-size: 16px; }
+
+/* ================== BOTONES ================== */
+.boton{
+    margin-top:20px;
+    padding:15px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background: linear-gradient(90deg, #9d4edd, #4b0082);
+    color:white;
+    transition: 0.3s;
+}
+.boton:hover{
+    background: linear-gradient(90deg, #4b0082, #9d4edd);
+}
+.opciones{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+.oculto{display:none;}
+/* DOCUMENTACIÓN FULL */
+.documentacion{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(255,255,255,0.95);
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px;
+}
+#contenidoDocumentacion{
+    flex:1;
+    width:90%;
+    margin-top:20px;
+}
+.boton.volver{
+    align-self:flex-start;
+    margin-bottom:20px;
+
+}
+
+
+/* ================== DOCUMENTACIÓN FULLSCREEN ================== */
+.documentacion.fullscreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #f5f5f5;
+    overflow-y: auto;
+    padding: 30px 50px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.documentacion.fullscreen.slide-up-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.documentacion.fullscreen #contenidoDocumentacion {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9d4edd #ddd;
+}
+
+.documentacion.fullscreen #contenidoDocumentacion::-webkit-scrollbar {
+    width: 8px;
+}
+
+.documentacion.fullscreen #contenidoDocumentacion::-webkit-scrollbar-thumb {
+    background-color: #9d4edd;
+    border-radius: 10px;
+}
+
+.documentacion.fullscreen #contenidoDocumentacion::-webkit-scrollbar-track {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+/* ================== ANIMACIONES ================== */
+.animated-fadein {
+    opacity: 0;
+    animation: fadeIn 0.8s forwards;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.slide-up-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Movimiento fondo */
+@keyframes fondoAnimado{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ============================= */
+/* 🎴 TARJETA CENTRAL */
+/* ============================= */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    padding:70px;
+    border-radius:30px;
+    text-align:center;
+    width:520px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.1);
+    animation:entrada 1.2s ease;
+    transition:0.3s ease;
+    transform-style:preserve-3d;
+}
+
+/* Entrada */
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Hover elegante */
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+/* ============================= */
+/* 🏆 TITULO PREMIUM */
+/* ============================= */
+h1{
+    font-size:50px;
+    background:linear-gradient(45deg,#8e2de2,#4a00e0);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:15px;
+    letter-spacing:3px;
+}
+
+h3{
+    color:#d0cfff;
+    margin-bottom:12px;
+    font-weight:400;
+    letter-spacing:2px;
+}
+
+p{
+    color:#bfbfff;
+    margin-bottom:40px;
+    font-size:18px;
+}
+
+/* ============================= */
+/* 🚀 BOTÓN ELEGANTE */
+/* ============================= */
+.boton{
+    padding:16px 60px;
+    font-size:19px;
+    font-weight:bold;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#8e2de2,#4a00e0);
+    box-shadow:0 0 25px rgba(142,45,226,0.7);
+    transition:all 0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Efecto brillo animado */
+.boton::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+    transition:0.6s;
+}
+
+.boton:hover::before{
+    left:100%;
+}
+
+.boton:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 45px rgba(142,45,226,1);
+}
+
+/* ============================= */
+/* ✨ PARTICULAS */
+/* ============================= */
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    display:block;
+    width:8px;
+    height:8px;
+    background:rgba(142,45,226,0.6);
+    border-radius:50%;
+    animation:flotar 20s linear infinite;
+    bottom:-150px;
+}
+
+@keyframes flotar{
+    0%{ transform:translateY(0) scale(0.5); opacity:0; }
+    10%{ opacity:1; }
+    100%{ transform:translateY(-1000px) scale(1); opacity:0; }
+}
+
+/* ============================= */
+/* 🌑 MATRIX */
+/* ============================= */
+#matrix{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+/* ============================= */
+/* ✨ LUZ MOUSE */
+/* ============================= */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    background:radial-gradient(circle at var(--x,50%) var(--y,50%),
+    rgba(142,45,226,0.15),
+    transparent 40%);
+    z-index:-1;
+}
+
+/* ============================= */
+/* 🌀 LOADER */
+/* ============================= */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#0f0c29;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    animation:fadeOut 1.5s forwards;
+    animation-delay:1s;
+}
+
+.spinner{
+    width:60px;
+    height:60px;
+    border:5px solid rgba(255,255,255,0.1);
+    border-top:5px solid #8e2de2;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
